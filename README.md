@@ -4,7 +4,15 @@ See the air move, with a webcam and a screen of dots.
 
 **Try it at [air.sudolabs.nz](https://air.sudolabs.nz)**
 
+![Hot air streaming from a lighter and curling upwards, recorded in Air](images/plume.webp)
+
 Air makes the heat rising from a cup of coffee, a candle or a lighter visible, live in your browser. There’s nothing to install, and video stays on your device.
+
+| What you see | What Air sees |
+| :---: | :---: |
+| ![A lit candle in a glass on a desk](images/candle-eye.jpg) | ![A winding column of hot air rising from the same candle](images/candle-air.jpg) |
+
+The Air pictures are real webcam recordings. That isn’t smoke, it’s light bending through warm air.
 
 ## What you need
 
@@ -13,7 +21,11 @@ Air makes the heat rising from a cup of coffee, a candle or a lighter visible, l
 - A browser with WebGPU: current Chrome or Edge, or Safari 26 or later
 - Something hot
 
+![A lighter held in front of a webcam that faces a screen of dots, with the lighter’s outline in Air on a second screen](images/setup.jpg)
+
 ## Use it
+
+![The Air page, with a live picture on the left and four steps on the right](images/app.webp)
 
 1. **Show the dots.** Use half of your screen, or a whole second one.
 2. **Point a camera at them.** Prop it about an arm’s length away, so dots fill the picture.

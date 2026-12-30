@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Air: see the air move</title>
+<meta name="description" content="See warm air move with a webcam and a screen of dots. Runs in your browser.">
+<meta name="theme-color" content="#edf2f5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23ff713c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<!-- Plain scripts, not modules, so opening this file directly works too. -->
+<script defer src="gpu.js"></script>
+<script defer src="air.js"></script>
+</head>
+<body>
+<canvas id="dots" aria-label="Dot pattern for the camera" hidden></canvas>
+<div id="dotsBar" hidden><button id="dotsFull">Full screen</button></div>
+<main>
+<header>
+<h1>Air<span>.</span></h1>
+<p>See the air move, with a webcam and a screen of dots.</p>
+</header>
+
+<section class="stage" aria-label="Viewer">
+<div class="view">
+<canvas id="field" width="640" height="360" aria-label="Moving air, drawn as light and shade"></canvas>
+<video id="video" playsinline muted hidden></video>
+<div id="badge">Simulation</div>
+<div id="fps"></div>
+<div id="blocked" hidden></div>
+</div>
+<p id="status" role="status">Starting…</p>
+<div class="controls">
+<button id="record" aria-pressed="false" hidden>Record</button>
+<button id="raw" aria-pressed="false">Camera view</button>
+<button id="pause">Pause</button>
+<label>Contrast <input id="gain" type="range" min="10" max="240" value="100"></label>
+<button id="fullscreen">Full screen</button>
+</div>
+<div id="timeline" hidden>
+<label>Playback <input id="seek" type="range" min="0" step="0.01" value="0"></label>
+<button id="reference">Use this frame as still air</button>
+<button id="demo">Back to simulation</button>
+</div>
+<p id="saved" role="status" hidden></p>
+</section>
+
+<section class="guide" aria-labelledby="guideTitle">
+<h2 id="guideTitle">See your own air</h2>
+<ol id="steps">
+<li id="stepDots" data-step="1">
+<h3>Show the dots</h3>
+<p class="desktop">Put them on a screen you can point a camera at.</p>
+<p class="touch">Open <span class="address">this page</span> on a computer or TV and show the dots there.</p>
+<div class="actions desktop">
+<button id="split">This screen</button>
+<button id="popout">Second screen</button>
+</div>
+<p class="note touch">Or <a href="#dots" target="_blank" rel="noopener">use this device for the dots</a>.</p>
+<p class="note desktop" id="dotsNote" role="status">Only a built-in camera? Open <a href="#dots" target="_blank" rel="noopener">the dots page</a> on a TV or tablet, then point this computer at it.</p>
+</li>
+<li id="stepCamera" data-step="2">
+<h3>Point a camera at them</h3>
+<p>Prop it an arm’s length away, so dots fill the picture.</p>
+<div class="actions">
+<button id="camera">Start camera</button>
+<select id="devices" aria-label="Choose camera" hidden></select>
+</div>
+<p class="note">Video stays on this device.</p>
+</li>
+<li id="stepCalibrate" data-step="3">
+<h3>Calibrate</h3>
+<p>Clear the view and leave the camera still.</p>
+<div class="actions"><button id="calibrate" disabled>Calibrate</button></div>
+</li>
+<li id="stepHeat" data-step="4">
+<h3>Add some heat</h3>
+<p>Hold a hot drink, candle or lighter halfway between the camera and the dots. Keep flames away from the screen.</p>
+</li>
+</ol>
+</section>
+
+<details id="adjust" open>
+<summary>Fine-tune</summary>
+<div class="tune">
+<div id="dotSettings"><label>Dot size <input type="range" id="scale" min="1" max="12" value="4"><output for="scale" id="size">4</output></label>
+<p class="note">Too small and they blur away. Too large and gaps appear.</p></div>
+<label id="fitRow" hidden><input type="checkbox" id="fit" checked> Find the best size when calibrating</label>
+<div id="lens">
+<label>Zoom <input id="zoom" type="range" min="1" max="4" step="0.1" value="1"><output for="zoom" id="zoomValue">1.0×</output></label>
+<label>Framing <select id="framing">
+<option value="full">Whole picture</option>
+<option value="portrait">Portrait crop</option>
+<option value="left">Rotate left</option>
+<option value="right">Rotate right</option>
+</select></label>
+</div>
+</div>
+</details>
+
+<section class="more" id="phone" aria-label="Phone" hidden>
+<details>
+<summary>Send a video from your phone</summary>
+<div class="pair">
+<img id="qr" width="112" height="112" alt="QR code for the phone upload page">
+<p>Scan on the same Wi-Fi. Film the dots for 3 seconds, then bring in the heat. The clip opens here by itself.</p>
+</div>
+<p class="note"><span id="phoneLink"></span>The clip travels over your Wi-Fi without encryption.</p>
+</details>
+</section>
+
+<section class="how" aria-labelledby="howTitle">
+<h2 id="howTitle">How it works</h2>
+<div class="lab">
+<figure class="scene">
+<canvas id="scene" role="img" aria-label="A webcam looks past a candle at a screen of dots. Light from three dots bends as it crosses the warm air."></canvas>
+<div class="knobs">
+<label>Candle <input id="near" type="range" min="20" max="92" value="50" aria-label="Candle position, from the camera to the dots"></label>
+<label>Exaggerate <input id="times" type="range" min="1" max="60" value="40"><output for="times" id="timesValue">40×</output></label>
+</div>
+<figcaption>
+<h3>Warm air bends light</h3>
+<p>Light from each dot bends on its way past the candle. The dot is <b class="real">here</b>, but the camera sees it <b class="apparent">here</b>.</p>
+<p>Drag the candle towards the dots and the shift fades, because bent light needs room to drift. Near the camera the shift grows, but less of the plume fits in the picture.</p>
+<p class="note">This is a simulation, and this drawing enlarges the bend even more. The method is called background-oriented schlieren.</p>
+</figcaption>
+</figure>
+<figure>
+<canvas id="seen" role="img" aria-label="Dots as the camera sees them, pushed sideways by the warm air"></canvas>
+<figcaption>
+<h3>So the dots seem to move</h3>
+<p>The real shift is often less than a pixel. Turn Exaggerate down to 1× and try to spot it.</p>
+</figcaption>
+</figure>
+<figure>
+<canvas id="drawn" role="img" aria-label="The same shift drawn as light and shade, showing the plume"></canvas>
+<figcaption>
+<h3>The app draws that shift</h3>
+<p>It compares each patch of dots with the calibrated picture. Light means the dots moved right, dark means left, and grey means still. Exaggerate changes nothing here, because Air works from the real shift.</p>
+</figcaption>
+</figure>
+</div>
+</section>
+
+<footer>Made by <a href="https://sudolabs.nz">Sudolabs</a></footer>
+</main>
+</body>
+</html>

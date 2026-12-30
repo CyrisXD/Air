@@ -1,0 +1,144 @@
+:root{font:16px/1.5 system-ui,sans-serif;color:#162734;background:#edf2f5;--ink:#162734;--quiet:#4d5d68;--orange:#ff713c;--line:#c3ced6;accent-color:#d94e1a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+::selection{background:var(--orange);color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+body{margin:0}
+h1,h2,h3,p,ol{margin:0;padding:0}
+a{color:inherit;text-underline-offset:3px}
+
+main{max-width:1390px;margin:auto;padding:28px 4vw 48px;display:grid;grid-template-rows:auto auto 1fr;grid-template-columns:minmax(0,1fr) 340px;column-gap:clamp(28px,4vw,64px);align-items:start}
+header{grid-column:1/-1;display:flex;align-items:baseline;gap:18px;padding-bottom:22px}
+h1{font-size:42px;letter-spacing:-.04em;line-height:1}
+h1 span{color:var(--orange)}
+header p{font-size:17px;color:var(--quiet)}
+h2{font-size:24px;letter-spacing:-.02em;line-height:1.2;margin-bottom:18px}
+h3{font-size:16px;line-height:26px}
+
+button,select{font:600 14px/20px system-ui,sans-serif;padding:10px 14px;border-radius:8px;border:1px solid var(--line);color:inherit;background:transparent;cursor:pointer}
+button:hover:not(:disabled),select:hover:not(:disabled){border-color:var(--ink)}
+button:disabled,button[aria-disabled=true],select:disabled,input:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+label{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500}
+input[type=range]{min-width:0;margin:0}
+
+.stage,.guide,.more{min-width:0}
+.guide{grid-column:2;grid-row:2/5}
+#adjust,.more{grid-column:1;min-width:0}
+#adjust{margin-top:20px;align-self:end}
+/* The steps stretch, so both columns end together. */
+@media(min-width:901px){
+body:not(.focus) .guide{align-self:stretch;display:flex;flex-direction:column}
+body:not(.focus) #steps{flex:1;display:flex;flex-direction:column}
+body:not(.focus) #steps li:not(:last-child){flex:1 0 auto}
+body:not(.focus) #steps li:last-child{padding-bottom:0}
+}
+.view{background:#444;position:relative;aspect-ratio:16/9;max-height:70vh;max-height:70svh;border-radius:12px;overflow:hidden}
+#field{width:100%;height:100%;display:block;object-fit:contain}
+#field:fullscreen{background:#000;cursor:none;outline:0}
+#badge,#fps{position:absolute;top:12px;left:12px;background:#181b1bd9;color:#fff;font-size:13px;line-height:18px;padding:5px 9px;border-radius:6px;font-variant-numeric:tabular-nums}
+#fps{left:auto;right:12px}
+#badge:empty,#fps:empty{display:none}
+#blocked{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;background:var(--ink);color:#fff;text-wrap:balance}
+#status{margin:14px 0;font-size:17px;min-height:1.5em}
+.controls,#timeline,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.controls label{margin-left:auto}
+#gain{width:120px}
+#timeline{margin-top:14px}
+#timeline label{flex:1;min-width:200px}
+#seek{flex:1}
+#record::before{content:"";display:inline-block;background:#da3d22;border-radius:50%;width:10px;height:10px;margin-right:8px}
+#record[aria-pressed=true]::before{border-radius:1px}
+#record{font-variant-numeric:tabular-nums}
+#saved{margin-top:14px;font-size:14px}
+#saved a{font-weight:600}
+
+#steps{list-style:none}
+#steps li{position:relative;padding:0 0 20px 40px}
+#steps li::before{content:attr(data-step);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);font:600 14px/24px system-ui,sans-serif;text-align:center}
+#steps li:not(:last-child)::after{content:"";position:absolute;left:13px;top:32px;bottom:6px;width:1px;background:var(--line)}
+#steps li[aria-current]::before{background:var(--orange);border-color:var(--orange)}
+#steps li.done::before{content:"";content:""/"Done";border-color:var(--ink);background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.5 3.5L17 9'/%3E%3C/svg%3E")}
+#steps p{font-size:15px;color:var(--quiet)}
+#steps .actions{margin-top:10px}
+#steps li[aria-current] .actions button:first-child{background:var(--orange);border-color:var(--orange)}
+#steps li[aria-current] .actions button:first-child:hover:not(:disabled){border-color:var(--ink)}
+#devices{flex:1;min-width:120px}
+#steps .note,.note{margin-top:8px;font-size:13px;color:var(--quiet)}
+
+details{border-top:1px solid var(--line);font-size:14px}
+summary{cursor:pointer;padding:12px 0;font-weight:500}
+details>:last-child{padding-bottom:16px}
+details p{color:var(--quiet)}
+.tune,.tune>div{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.tune>div{flex-basis:100%}
+.tune :is(label,.note){flex:1 1 240px;margin:0}
+#dotsBar .note{display:none}
+#adjust input[type=range],#adjust select{flex:1}
+#adjust input[type=checkbox]{margin:0;width:16px;height:16px}
+output{min-width:2.4em;text-align:right;font-variant-numeric:tabular-nums}
+.address{font-weight:600;overflow-wrap:anywhere}
+.how{grid-column:1/-1;min-width:0;margin-top:56px}
+.lab{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px clamp(28px,4vw,64px);align-items:start}
+figure{margin:0;min-width:0}
+figure canvas{display:block;width:100%;border-radius:12px;aspect-ratio:16/9}
+.scene{grid-row:1/3}
+.scene canvas{aspect-ratio:16/10;background:#f8fafb;touch-action:pan-y}
+.knobs{display:flex;flex-wrap:wrap;gap:12px 28px;margin:16px 0}
+.knobs label{flex:1 1 220px}
+.knobs input{flex:1}
+figcaption h3{margin-top:12px}
+figcaption p{font-size:15px;color:var(--quiet);max-width:62ch}
+figcaption p+p{margin-top:8px}
+.real,.apparent{white-space:nowrap;color:var(--ink)}
+.real::before,.apparent::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ink);margin-right:5px}
+.apparent::before{width:13px;height:13px;background:none;border:2px solid #c2410c;vertical-align:-2px}
+footer{grid-column:1/-1;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--quiet)}
+footer a{color:var(--ink);font-weight:600}
+.pair{display:flex;gap:16px}
+.pair img{flex:none}
+.touch{display:none}
+@media(pointer:coarse){button,select{padding-block:12px}.desktop,.focus #stepDots.done{display:none!important}.touch{display:block}}
+
+/* Dots on the left half, viewer on the right. */
+.split #dots,.dotsOnly #dots{display:block;position:fixed;inset:0;width:100%;height:100%}
+.split #dots{width:50%;z-index:1}
+.split .view{max-height:48vh}
+.split main{margin-left:50%;padding:16px 20px;display:block}
+.split :is(header,footer,.more,.how,#fullscreen){display:none}
+.split .guide{margin-top:20px}
+/* While you work, show only the step at hand. Finished steps keep just their buttons. */
+.focus #steps{display:flex;flex-wrap:wrap;gap:0 10px}
+.focus #steps li{width:100%}
+.focus #steps li:not(.done,[aria-current]),.focus #steps li::after,.focus #steps li.done:not(#stepCalibrate)::before,.focus #steps li.done:not(#stepCalibrate) :is(h3,p){display:none}
+.focus #steps li.done:not(#stepCalibrate){width:auto;padding:0;order:1}
+.split .controls label{margin-left:0}
+.focus #adjust{margin-top:20px}
+.focus :is(h2,header p){display:none}
+.dotsOnly main{display:none}
+.dotsOnly:fullscreen #dotsBar,:fullscreen .dotsOnly #dotsBar{display:none}
+:fullscreen .dotsOnly{cursor:none}
+#dotsBar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;background:#edf2f5;padding:10px 14px;border-radius:12px;width:max-content;max-width:calc(100% - 32px)}
+
+@media(orientation:portrait){
+.split #dots{width:100%;height:50%}
+.split main{margin:50vh 0 0}
+}
+@media(max-width:900px){
+main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:32px;padding:20px 20px 40px}
+header{padding-bottom:0}
+.guide,#adjust,.more{grid-area:auto}
+#adjust{margin-top:0}
+.more,.how,footer{margin-top:0}
+.lab{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+.scene{grid-area:auto/1/auto/-1}
+}
+@media(max-width:560px){
+.lab{grid-template-columns:minmax(0,1fr)}
+header{display:block}
+header p{margin-top:8px}
+.view{margin-inline:-20px;border-radius:0}
+.split .view{margin-inline:0}
+.controls label{order:1;margin:0;flex-basis:100%}
+.controls input{flex:1}
+}

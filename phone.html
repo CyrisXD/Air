@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Air: send a recording</title>
+<style>body{font:18px/1.55 system-ui;background:#edf2f5;color:#19201d;margin:10vh auto;padding:24px;max-width:420px}h1{font-size:38px;letter-spacing:-2px;line-height:1.1}button{width:100%;font:600 18px system-ui;padding:17px;border:0;border-radius:8px;background:#ff713c;color:#191d1a}small{display:block;margin-top:16px}li{margin-bottom:12px}</style>
+<h1>Film the air</h1>
+<ol><li>On your computer, show the dots full screen.</li><li>Prop up your phone at 1×, so dots fill the picture. Lock focus and exposure if you can.</li><li>Record 3 seconds of still air, then bring in a hot drink or candle from below. Stop after about 10 seconds.</li></ol>
+<input hidden type="file" accept="video/*" id="file">
+<button id="send">Choose recording</button>
+<small id="status" role="status">Use a short 1080p clip under 120 MB. The video travels over your local Wi-Fi without encryption.</small>
+<script>
+const file = document.querySelector('#file'), send = document.querySelector('#send'), status = document.querySelector('#status')
+send.onclick = () => file.click()
+file.onchange = async () => {
+  const video = file.files[0]
+  if (!video) return
+  send.disabled = true
+  status.textContent = 'Sending…'
+  try {
+    const response = await fetch(location.pathname, {method:'POST', body:video})
+    status.textContent = await response.text()
+  } catch {
+    status.textContent = 'Connection lost. Check Wi-Fi and try again.'
+  } finally {
+    send.disabled = false
+    file.value = ''
+  }
+}
+</script></html>
